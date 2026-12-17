@@ -1,282 +1,127 @@
 # FinSight
 ### Credit-Risk Screening Assistant for Public Companies
 
-**FinSight** is an AI-powered corporate credit-risk screening assistant designed to help credit analysts assess the financial health of publicly listed companies.
+FinSight is an AI-powered credit-risk screening assistant designed to help credit analysts evaluate the financial health and potential distress risk of publicly listed companies.
 
-It combines financial statement analysis, machine learning, explainable AI (XAI), Retrieval-Augmented Generation (RAG), and structured AI tool integration to identify potential financial distress and provide evidence-backed answers from corporate filings.
+It combines financial data engineering, machine learning, explainable AI, and retrieval-augmented generation (RAG) to deliver evidence-based financial risk assessments.
 
-> **Core question:** How risky is this company's balance sheet, what changed since last year, and where in its financial filings can we verify it?
+## Problem Statement
 
----
+Evaluating the financial health of a company requires analysing financial statements, calculating financial ratios, identifying trends, and examining lengthy financial filings.
 
-## Project Overview
+This process can be time-consuming and requires considerable financial and analytical expertise.
 
-Credit analysts need to examine financial statements, identify warning signs, compare financial performance over time, and investigate information disclosed in corporate filings.
+FinSight aims to streamline this process by providing:
 
-FinSight aims to streamline this process through two complementary capabilities:
+- Machine-learning-based financial distress prediction.
+- Automated financial ratio calculations and trend analysis.
+- Explainable predictions with key financial risk drivers.
+- AI-powered question answering over SEC financial filings.
+- Evidence-backed reports with verifiable numerical values and document citations.
 
-1. **Credit Distress Screening:** Estimate a company's probability of financial distress within a defined 12-month horizon using historical financial data and machine learning.
-2. **Financial Filing Research:** Allow users to ask questions about company filings and receive answers supported by relevant filing passages and verifiable citations.
+## Core Features
 
-The system is designed as a research and decision-support tool, not an autonomous credit approval system.
+### 1. Credit Distress Prediction
+- Predict the probability of financial distress within a 12-month horizon.
+- Analyse financial ratios and historical trends.
+- Compare machine learning models against traditional financial risk baselines.
+- Evaluate predictions using appropriate classification and calibration metrics.
 
-## Key Features
+### 2. Financial Analysis
+- Extract financial information using SEC EDGAR and XBRL.
+- Calculate leverage, liquidity, profitability, and efficiency ratios.
+- Identify changes in financial performance over time.
+- Provide financial indicators that contribute to risk assessments.
 
-### 1. Corporate Financial Data Collection
-- Retrieve public company financial information from SEC EDGAR.
-- Extract structured financial statement data using XBRL.
-- Build a historical company-level financial dataset.
-- Maintain filing-date-aware records for point-in-time analysis.
+### 3. Explainable AI
+- Use SHAP to explain model predictions.
+- Identify the most influential financial features.
+- Group explanations by financial categories.
+- Provide transparent model limitations.
 
-### 2. Financial Analysis and Feature Engineering
-- Calculate liquidity, leverage and profitability ratios.
-- Analyse interest coverage, margins and asset turnover.
-- Track year-over-year financial changes.
-- Build a structured feature dataset for credit-risk modelling.
+### 4. AI-powered Filing Q&A
+- Process company 10-K and 10-Q filings.
+- Retrieve relevant financial information from documents.
+- Answer questions using retrieval-augmented generation (RAG).
+- Provide citations linking answers to their original filing passages.
+- Refuse to answer when sufficient evidence is unavailable.
 
-### 3. Machine Learning-Based Distress Screening
-- Develop a model to estimate 12-month financial distress risk.
-- Establish Altman Z-Score and Logistic Regression baselines.
-- Evaluate models using time-based validation.
-- Address class imbalance and probability calibration.
-- Examine performance on previously unseen time periods.
+### 5. MCP Integration
+- Expose financial capabilities through typed MCP tools.
+- Support filing search, financial data retrieval, ratio calculations, and risk scoring.
+- Enable reuse through compatible MCP clients.
 
-### 4. Explainable AI
-- Use SHAP to investigate important model features.
-- Identify major financial factors contributing to individual risk scores.
-- Present understandable explanations alongside model predictions.
-
-### 5. Financial Filing Q&A with RAG
-- Retrieve relevant sections from 10-K and 10-Q filings.
-- Implement table-aware document processing.
-- Explore dense retrieval, hybrid retrieval and reranking.
-- Generate answers supported by filing citations.
-- Evaluate retrieval quality and answer faithfulness.
-
-### 6. MCP Integration
-Develop four structured tools:
-
-- `search_filings`
-- `get_financials`
-- `compute_ratios`
-- `score_risk`
-
-These tools will make FinSight's financial research and screening capabilities accessible through compatible MCP clients.
-
-### 7. AI Orchestration and Verification
-- Develop a deterministic financial research pipeline.
-- Implement a verifier for financial numbers and citations.
-- Test prompt-injection resistance.
-- Compare a fixed pipeline against an agent-based approach.
-- Evaluate accuracy, latency and cost before selecting the final architecture.
-
-### 8. API and Deployment
-- Expose FinSight functionality through FastAPI.
-- Containerize the application using Docker.
-- Implement automated testing and continuous integration.
-- Provide a reproducible deployment and demonstration.
-
----
-
-## System Architecture
-
-```text
-             SEC EDGAR
-                 |
-                 v
-        Financial Data Ingestion
-                 |
-                 v
-          XBRL Data Processing
-                 |
-                 v
-       Financial Feature Engineering
-                 |
-                 v
-        Credit Distress Model
-                 |
-           +-----+-----+
-           |           |
-           v           v
-       Risk Score   SHAP Analysis
-           |           |
-           +-----+-----+
-                 |
-                 v
-          FinSight Platform
-                 |
-        +--------+--------+
-        |                 |
-        v                 v
-    Filing RAG       Financial Tools
-        |                 |
-        +--------+--------+
-                 |
-                 v
-       Fixed Pipeline / Agent
-                 |
-                 v
-       Deterministic Verifier
-                 |
-                 v
-           FastAPI + Docker
-```
+### 6. Automated Risk Assessment Pipeline
+- Combine financial data retrieval, ratio calculations, risk prediction, and document retrieval.
+- Verify numerical values and document citations programmatically.
+- Compare fixed workflows against agent-based orchestration.
 
 ## Technology Stack
 
-| Area | Technologies |
+| Category | Technologies |
 |---|---|
 | Programming | Python |
-| Data processing | Pandas, NumPy |
-| Financial data | SEC EDGAR, XBRL |
-| Machine learning | Scikit-learn, XGBoost |
-| Explainability | SHAP |
-| Document processing | Python PDF/document tools |
-| Retrieval | Vector search, hybrid retrieval, reranking |
-| LLM integration | RAG and LLM APIs |
-| Tool integration | Model Context Protocol (MCP) |
-| Backend | FastAPI |
-| Deployment | Docker |
+| Data Processing | Pandas, NumPy |
+| Financial Data | SEC EDGAR, XBRL |
+| Machine Learning | Scikit-learn, XGBoost |
+| Explainable AI | SHAP |
+| Deep Learning / AI | LLMs, Embeddings |
+| RAG | Vector Search, BM25, Reranking |
+| Backend | FastAPI, Pydantic |
+| AI Integration | Model Context Protocol (MCP) |
 | Testing | Pytest |
-| Version control | Git, GitHub |
+| Deployment | Docker |
+| Engineering | Git, GitHub Actions |
 
-*Technologies may be refined as implementation and evaluation progress.*
+## Data Sources
 
----
+FinSight will primarily use publicly available financial information from the U.S. Securities and Exchange Commission (SEC).
 
-## Development Roadmap
+- SEC EDGAR company filings.
+- XBRL financial data.
+- 10-K annual reports.
+- 10-Q quarterly reports.
+- Bankruptcy and financial delisting disclosures for distress-label construction.
 
-| Stage | Timeline | Main Deliverable |
-|---|---|---|
-| V0 – Risk Model | Weeks 1–5 | Point-in-time credit-distress model and model card |
-| V1 – Filing Q&A | Weeks 6–8 | Evaluated RAG system with cited answers |
-| V2 – MCP Server | Week 9 | Four functional financial tools |
-| V3 – Orchestration | Weeks 10–11 | Verified pipeline and agent comparison |
-| Ship | Week 12 | FastAPI, Docker and public demonstration |
+Raw datasets will not be committed to the repository.
 
-Each stage is designed to deliver a meaningful, independently demonstrable result.
+## Project Architecture
 
----
+The project will be developed through five major stages:
 
-## Evaluation and Success Criteria
+| Stage | Description |
+|---|---|
+| v0 | Credit distress prediction and model evaluation |
+| v1 | Financial filing Q&A using RAG |
+| v2 | MCP server and financial tools |
+| v3 | Automated orchestration and deterministic verification |
+| Final | FastAPI, Docker, and deployment |
 
-FinSight will be evaluated using measurable results rather than assumed performance.
+## Development Status
 
-**Credit Risk Model**
-- Compare against Altman Z-Score and Logistic Regression.
-- Report PR-AUC, calibration and class distribution.
-- Use an untouched later-period test set.
-- Test for point-in-time data leakage.
+**Current Stage: v0 – Credit Distress Prediction**
 
-**RAG System**
-- Build a manually labelled evaluation set of 100–150 questions.
-- Measure Recall@K, MRR and faithfulness.
-- Compare dense, hybrid and reranked retrieval.
+The project is currently in its initial development stage. Data collection, distress-label construction, financial feature engineering, and model development are planned next.
 
-**Verification and Security**
-- Test financial-number and citation verification.
-- Evaluate resistance to prompt injection.
-- Report seeded-error detection results.
-
-**AI Orchestration**
-- Compare the fixed pipeline and agent variant.
-- Measure accuracy, cost and p50/p95 latency.
-
-Actual results will be added as experiments are completed.
-
----
-
-## Project Scope and Limitations
-
-**In scope**
-- Publicly listed US companies.
-- Historical financial statement analysis.
-- Corporate credit-distress screening.
-- SEC filing research and question answering.
-- Explainable machine learning.
-
-**Out of scope**
-- Trading signals and investment recommendations.
-- Private-company credit analysis.
-- Real-time financial monitoring.
-- Portfolio optimisation.
-- Fraud detection.
-
-FinSight is an experimental decision-support system. Its predictions are not guarantees of future financial outcomes and must not replace professional credit assessment.
-
----
-
-## Repository Structure
-
-```text
-FinSight/
-│
-├── README.md
-├── MODEL_CARD.md
-├── EVAL_REPORT.md
-├── .gitignore
-├── requirements.txt
-├── pyproject.toml
-│
-├── docs/
-│   ├── architecture.md
-│   ├── label_definition.md
-│   └── weekly_progress.md
-│
-├── data/
-│   ├── raw/
-│   ├── interim/
-│   └── processed/
-│
-├── notebooks/
-│
-├── src/
-│   └── finsight/
-│       ├── ingest/
-│       ├── features/
-│       ├── model/
-│       ├── rag/
-│       ├── mcp_server/
-│       ├── pipeline/
-│       ├── verifier/
-│       └── api/
-│
-├── evals/
-├── tests/
-└── reports/
-```
-
-*The structure will evolve as individual stages are implemented.*
-
-## Current Project Status
-
-**Status:** Initial project setup
-
-- [x] Git repository initialized
-- [x] GitHub repository created
-- [x] Initial project structure established
-- [x] Python development environment configured
-- [ ] Financial data pipeline
-- [ ] Credit-distress model
-- [ ] RAG implementation
-- [ ] MCP server
-- [ ] Orchestration and verification
-- [ ] API and deployment
-
----
+Evaluation results and model performance will be published after implementation and testing.
 
 ## Responsible Use
 
-- Financial data should be traceable to its original source.
-- Model predictions must be evaluated against appropriate baselines.
-- Every financial answer should provide verifiable evidence.
-- Known limitations and model failure cases must be documented.
-- No automated credit decision should rely solely on FinSight.
+FinSight is an educational and research-oriented project intended to demonstrate financial risk analysis and AI engineering.
 
-## Future Improvements
+- It is not a substitute for professional credit assessment.
+- Predictions are not guarantees of future financial outcomes.
+- Model limitations, data quality, and potential biases must be considered.
+- FinSight is a research aid, not investment advice.
 
-Potential extensions will be considered after the core system is completed and evaluated.
+## Project Roadmap
+
+The development roadmap follows an approximately 12-week schedule, with progress measured through working implementations, evaluation reports, and documented deliverables.
+
+## License
+
+This project is distributed under the MIT License.
 
 ---
 
-**FinSight — Making corporate financial risk easier to investigate, understand and verify.**
+**FinSight — Making Financial Risk Analysis More Explainable.**
